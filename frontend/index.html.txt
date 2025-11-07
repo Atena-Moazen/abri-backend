@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ابری ☁️ – تبدیل گفتار به متن و خلاصه‌سازی</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container">
+    <h1>ابری ☁️</h1>
+    <p>فایل صوتی خود را آپلود کنید و متن کامل و خلاصه آن را دریافت کنید.</p>
+
+    <input type="file" id="audioFile" accept="audio/*">
+    <button onclick="processAudio()">ارسال و پردازش فایل</button>
+
+    <div class="progress" id="progress">در حال پردازش فایل، لطفاً صبر کنید...</div>
+
+    <h2>متن کامل:</h2>
+    <textarea id="fullText" readonly></textarea>
+
+    <h2>خلاصه متن:</h2>
+    <textarea id="summaryText" readonly></textarea>
+
+    <button onclick="downloadText('fullText')">دانلود متن کامل</button>
+    <button onclick="downloadText('summaryText')">دانلود خلاصه</button>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

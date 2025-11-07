@@ -1,0 +1,46 @@
+const BACKEND_URL = "https://YOUR_BACKEND_URL"; // آدرس FastAPI واقعی
+
+async function processAudio() {
+    const fileInput = document.getElementById("audioFile");
+    if (!fileInput.files.length) {
+        alert("یک فایل صوتی انتخاب کنید!");
+        return;
+    }
+    const file = fileInput.files[0];
+    const formData = new FormData();
+    formData.append("file", file);
+
+    document.getElementById("progress").style.display = "block";
+    document.getElementById("fullText").value = "";
+    document.getElementById("summaryText").value = "";
+
+    try {
+        const speechRes = await fetch(`${BACKEND_URL}/speech-to-text`, { method: "POST", body: formData });
+        const speechData = await speechRes.json();
+        if(speechData.error){ alert(speechData.error); return; }
+        document.getElementById("fullText").value = speechData.text;
+
+        const summaryRes = await fetch(`${BACKEND_URL}/summarize`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ text: speechData.text })
+        });
+        const summaryData = await summaryRes.json();
+        if(summaryData.error){ alert(summaryData.error); return; }
+        document.getElementById("summaryText").value = summaryData.summary;
+
+    } catch (error) {
+        alert("خطا در پردازش فایل: " + error);
+    } finally {
+        document.getElementById("progress").style.display = "none";
+    }
+}
+
+function downloadText(elementId) {
+    const text = document.getElementById(elementId).value;
+    const blob = new Blob([text], { type: "text/plain;charset=utf-8" });
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(blob);
+    link.download = elementId + ".txt";
+    link.click();
+}

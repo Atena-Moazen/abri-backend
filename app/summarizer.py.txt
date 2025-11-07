@@ -1,0 +1,9 @@
+from transformers import pipeline, AutoTokenizer, AutoModelForSeq2SeqLM
+
+parsT5_model = AutoModelForSeq2SeqLM.from_pretrained("HooshvareLab/ParsT5-small-summary")
+parsT5_tokenizer = AutoTokenizer.from_pretrained("HooshvareLab/ParsT5-small-summary")
+summarizer = pipeline("summarization", model=parsT5_model, tokenizer=parsT5_tokenizer)
+
+def summarize_text(text: str) -> str:
+    result = summarizer(text, max_length=120, min_length=40, do_sample=False)
+    return result[0]["summary_text"]

@@ -1,0 +1,8 @@
+import whisper
+
+# بارگذاری مدل یک بار
+whisper_model = whisper.load_model("small")
+
+def transcribe_audio(file_path: str) -> str:
+    result = whisper_model.transcribe(file_path, language="fa")
+    return result["text"]
